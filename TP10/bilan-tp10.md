@@ -11,6 +11,10 @@ Les cinq tests du sujet passent. Les contrôles ont donné HTTP 404 pour la rout
 
 Le rechargement multiplie la médiane par 2,43. Avec 20 clients, le deuxième worker multiplie le débit par 1,72. Le client du sujet a été exécuté sur des ports locaux libres, avec le modèle livré qui renvoie 0,6738. Le contrôle isolé avec l’artefact de référence a donné HTTP 200 et 0,8899. Aucun modèle existant n’a été remplacé.
 
-Les contrôles Docker historiques attestent l’absence de .env et de brouillon.py dans l’image sécurisée, l’utilisateur app et l’écriture refusée dans /app/models. Restent les preuves comparatives des étapes 9 à 16, notamment le transport HTTPS, les erreurs serveur et les journaux en conditions de déploiement. Le moteur Docker n’était pas accessible pendant cette reprise.
+Les contrôles Docker historiques attestent l’absence de .env et de brouillon.py dans l’image sécurisée, l’utilisateur app et l’écriture refusée dans /app/models. Restent les preuves comparatives des étapes 9 à 16, notamment les erreurs serveur et les journaux en conditions de déploiement. Le moteur Docker n’était pas accessible pendant cette reprise.
 
 [Tests](reports/tp10-tests.txt) · [Performances](reports/tp10-performances.txt) · [Statuts HTTP](reports/tp10-controles-http.txt)
+
+### Validation HTTPS locale
+
+Le 22 décembre, un client a appelé POST /v1/predict sur l’API sécurisée avec le certificat de confiance local et la vérification TLS et du nom d’hôte activées. La requête authentifiée a renvoyé HTTP 200. Le modèle livré (version 1.0.0) a renvoyé fraude vraie, probabilité 0,6738 et référence d9365cdd. Le serveur de test a ensuite été arrêté. Cet essai valide le transport HTTPS local. Les preuves comparatives de déploiement en conteneur restent à produire.
