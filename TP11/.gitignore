@@ -1,0 +1,15 @@
+api/.env
+db.sqlite3
+**/db.sqlite3
+node_modules/
+.expo/
+dist/
+.dart_tool/
+build/
+__pycache__/
+*.py[cod]
+.idea/
+android/local.properties
+ios/Flutter/ephemeral/
+macos/Flutter/ephemeral/
+

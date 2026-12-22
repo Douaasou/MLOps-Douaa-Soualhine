@@ -1,0 +1,8 @@
+CSV_PRESENT_AVANT=False
+A       data\prepare\
+A       data\transactions.csv
+A       models\model.pkl
+5 files fetched and 4 files added
+MD5_CLONE=21E203794A21E494F757CE4D886C6265
+MD5_POINTEUR=21e203794a21e494f757ce4d886c6265
+MD5_SOURCE=21E203794A21E494F757CE4D886C6265

@@ -1,0 +1,20 @@
+{
+  "valide": {
+    "statut": 200,
+    "reponse": {
+      "predictions": [
+        1,
+        0
+      ]
+    }
+  },
+  "invalide": {
+    "statut": 400,
+    "reponse": {
+      "error_code": "BAD_REQUEST",
+      "message": "Invalid input. Data is not compatible with model signature. Failed to convert column PPV to type 'float64'. Error: 'ValueError(\"could not convert string to float: 'erreur'\")'",
+      "sqlstate": "KAM00",
+      "error_class": "INVALID_PARAMETER_VALUE"
+    }
+  }
+}

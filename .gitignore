@@ -1,0 +1,46 @@
+# Environnements, dépendances et caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+*.py[cod]
+
+# Configuration privée et données d’exécution
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.pfx
+*.p12
+certs/
+*.sqlite*
+*.db
+*.db-*
+.prefect/
+.prefect-tp07/
+mlruns/
+mlartifacts/
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+
+# Modèles, exports et fichiers de travail
+*.pkl
+*.joblib
+*.skops
+*.onnx
+*.mojo
+*.log
+*.tar
+*.zip
+*.tmp
+~$*
+.DS_Store
+Thumbs.db

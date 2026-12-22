@@ -1,0 +1,4 @@
+INFO:     172.17.0.1:34972 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:42088 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+2026-12-20 19:25:44,458 INFO prediction id=da83fb35 version=1.0.0 proba=0.6738 duree_ms=40.4
+2026-12-20 19:26:04,189 INFO origines web autorisees (CORS) : AUCUNE

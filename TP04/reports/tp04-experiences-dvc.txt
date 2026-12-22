@@ -1,0 +1,53 @@
+Reproducing experiment 'bluer-suds'
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8594, 'precision': 0.9016, 'recall': 0.8209}
+Updating lock file 'dvc.lock'
+
+Ran experiment(s): bluer-suds
+Experiment results have been applied to your workspace.
+Reproducing experiment 'dowie-prof'
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8626, 'precision': 0.8828, 'recall': 0.8433}
+Updating lock file 'dvc.lock'
+
+Ran experiment(s): dowie-prof
+Experiment results have been applied to your workspace.
+Reproducing experiment 'oaten-ford'
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+Stage 'evaluer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+Ran experiment(s): oaten-ford
+Experiment results have been applied to your workspace.
+Experiment,rev,typ,f1,precision,recall,entrainement.n_estimators,entrainement.max_depth,models\model.pkl
+
+,workspace,baseline,0.8593,0.876,0.8433,600,20,7a918c34f06618ec345d3123cc718c36
+
+,validation-tp04,baseline,0.8636,0.8769,0.8507,300,12,4ad7cf0a89fa70e8ec6f1f683403806b
+
+oaten-ford,8d0749c,branch_commit,0.8593,0.876,0.8433,600,20,7a918c34f06618ec345d3123cc718c36
+
+dowie-prof,b86f45c,branch_commit,0.8626,0.8828,0.8433,300,16,662bd22259b041fab24c8096815f7f21
+
+bluer-suds,2587917,branch_base,0.8594,0.9016,0.8209,300,8,552c854f5d01fb9c6de4a33db2fd3cf1
+

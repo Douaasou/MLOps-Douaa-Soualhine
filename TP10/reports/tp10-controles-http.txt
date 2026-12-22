@@ -1,0 +1,9 @@
+route inconnue: HTTP 404
+methode non acceptee: HTTP 405
+corps incomplet: HTTP 422
+cle absente: HTTP 401
+cle invalide: HTTP 401
+prediction valide: HTTP 200
+valeur nuit hors bornes: HTTP 422
+quota atteint (compteur initialise au seuil dans le test): HTTP 429
+100 appels valides, test ASGI local, configuration 60/min : 60 HTTP 200 puis 40 HTTP 429.

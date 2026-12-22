@@ -1,0 +1,18 @@
+A       data\transactions.csv
+1 file fetched and 1 file added
+v1 MD5=CF9F6F86C141E7DF32C61715C493483F
+montant,anciennete,freq_24h,nuit,fraude
+493.42,4,3,0,0
+M       data\transactions.csv
+1 file fetched and 1 file modified
+v2 MD5=21E203794A21E494F757CE4D886C6265
+montant,anciennete,freq_24h,nuit,fraude
+641.45,4,3,0,0
+M       data\transactions.csv
+v1 MD5=CF9F6F86C141E7DF32C61715C493483F
+montant,anciennete,freq_24h,nuit,fraude
+493.42,4,3,0,0
+M       data\transactions.csv
+v2 MD5=21E203794A21E494F757CE4D886C6265
+montant,anciennete,freq_24h,nuit,fraude
+641.45,4,3,0,0

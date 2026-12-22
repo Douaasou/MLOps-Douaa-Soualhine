@@ -1,0 +1,14 @@
+[
+  {
+    "version": "1",
+    "f1": 0.7892503536067893,
+    "run_id": "2bb6fe8c4c9743afa8d81af4fa8c14b8",
+    "alias": "production"
+  },
+  {
+    "version": "2",
+    "f1": 0.7727598566308244,
+    "run_id": "2e68c005aa7649b0904cb3fddd2a07cd",
+    "alias": "staging"
+  }
+]

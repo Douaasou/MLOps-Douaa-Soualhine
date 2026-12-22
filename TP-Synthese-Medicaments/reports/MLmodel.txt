@@ -1,0 +1,46 @@
+artifact_path: mlflow-artifacts:/2/models/m-701294bd519e40248ccd72bfc88da5d6/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.13.3
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - numpy.dtype
+    - sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor
+    - sklearn._loss.loss.HalfBinomialLoss
+    - sklearn._loss.link.LogitLink
+    - sklearn.ensemble._hist_gradient_boosting.binning._BinMapper
+    - sklearn.tree._tree.Tree
+    - sklearn._loss._loss.CyHalfBinomialLoss
+is_signature_from_type_hint: false
+mlflow_version: 3.17.0
+model_id: m-701294bd519e40248ccd72bfc88da5d6
+model_size_bytes: 1366319
+model_uuid: m-701294bd519e40248ccd72bfc88da5d6
+prompts: null
+run_id: 2bb6fe8c4c9743afa8d81af4fa8c14b8
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "PPV", "required": true}, {"type": "double",
+    "name": "PH", "required": true}, {"type": "double", "name": "PRIX_BR", "required":
+    true}, {"type": "double", "name": "DOSAGE1", "required": true}, {"type": "double",
+    "name": "TAUX_REMBOURSEMENT", "required": true}, {"type": "double", "name": "ECART_PRIX",
+    "required": true}, {"type": "double", "name": "RATIO_BR_PPV", "required": true},
+    {"type": "double", "name": "NB_PRESENTATIONS_DCI", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-10-20 16:34:26.562102'

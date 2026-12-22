@@ -1,0 +1,1 @@
+{"dataframe_split": {"columns": ["PPV", "PH", "PRIX_BR", "DOSAGE1", "TAUX_REMBOURSEMENT", "ECART_PRIX", "RATIO_BR_PPV", "NB_PRESENTATIONS_DCI"], "data": [[90.0, 56.1, 90.0, 5.0, 0.7, 33.9, 1.0, 25.0], [50.5, 33.4, 50.5, 0.5, 0.0, 17.1, 1.0, 4.0]]}}

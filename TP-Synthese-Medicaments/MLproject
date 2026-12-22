@@ -1,0 +1,6 @@
+name: projet-medicaments-douaa-soualhine
+entry_points:
+  main:
+    parameters:
+      algorithme: {type: string, default: hist_gradient_boosting}
+    command: "python pipeline.py --algorithme {algorithme}"

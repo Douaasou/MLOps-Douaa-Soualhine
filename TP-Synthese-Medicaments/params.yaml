@@ -1,0 +1,35 @@
+donnees:
+  fichier: data/brut/ref-des-medicaments-cnops-2014.xlsx
+  md5: 68a57c72d5eeb4c5256fba3322393d32
+  taille: 530243
+preparation:
+  test_size: 0.25
+  random_state: 42
+entrainement:
+  algorithme: hist_gradient_boosting
+algorithmes:
+  regression_logistique:
+    max_iter: 3000
+    C: 1.0
+  voisins:
+    n_neighbors: 15
+    weights: distance
+  arbre:
+    max_depth: 10
+    min_samples_leaf: 8
+  hist_gradient_boosting:
+    max_iter: 200
+    max_leaf_nodes: 15
+    learning_rate: 0.1
+    l2_regularization: 1.0
+  gradient_boosting:
+    n_estimators: 200
+    max_depth: 3
+    learning_rate: 0.1
+validation:
+  seuil_f1: 0.75
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  exploration: medicaments-exploration
+  pipeline: medicaments-pipeline
+  modele: medicament-generique

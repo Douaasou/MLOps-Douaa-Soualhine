@@ -1,0 +1,203 @@
+Created work pool 'pool-tp'!
+
+To start a worker for this work pool, run:
+
+        prefect worker start --pool pool-tp
+
+└── UUID: e56694e9-3b3b-4731-b590-1847a099f196
+└── Type: process
+└── Description: None
+└── Status: Not ready
+└── URL: http://127.0.0.1:4200/work-pools/work-pool/pool-tp
+
+Unable to read the specified config file. Reason: [Errno 2] No such file or 
+directory: 'prefect.yaml'. Skipping.
+Your Prefect workers will attempt to load your flow from: 
+C:\Users\douaa\.codex\visualizations\2026\12\19\01a28edb-8fc3-73e3-a84e-3a1f9ad
+3f229\tp04-validation-clone\flow_mlops.py. To see more options for managing 
+your flow's code, run:
+
+        $ prefect init
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Deployment 'reentrainement-fraude/hebdomadaire' successfully created with   │
+│ id 'e428decc-83ea-4c9e-9186-110360c76bbd'.                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+View Deployment in UI: http://127.0.0.1:4200/deployments/deployment/e428decc-83ea-4c9e-9186-110360c76bbd
+
+
+To execute flow runs from these deployments, start a worker in a separate 
+terminal that pulls work from the 'pool-tp' work pool:
+
+        $ prefect worker start --pool 'pool-tp'
+
+To schedule a run for this deployment, use the following command:
+
+        $ prefect deployment run 'reentrainement-fraude/hebdomadaire'
+
+21:08:34.657 | INFO    | Flow run 'versatile-phoenix' - Beginning flow run 'versatile-phoenix' for flow 'reentrainement-fraude'
+21:08:34.689 | INFO    | Flow run 'versatile-phoenix' - View at http://127.0.0.1:4200/runs/flow-run/a3f8a461-a79d-479f-8c3d-8ebc604a67fd
+21:08:40.853 | INFO    | Task run 'rejouer_pipeline-41d' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+Stage 'evaluer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+        git add dvc.lock
+
+To enable auto staging, run:
+
+        dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+21:08:40.859 | INFO    | Task run 'rejouer_pipeline-41d' - Finished in state Completed()
+21:08:40.877 | INFO    | Task run 'lire_metriques-9ef' - Finished in state Completed()
+21:08:40.895 | INFO    | Task run 'valider-28a' - F1 0.8636 >= 0.82 : modele accepte
+21:08:40.902 | INFO    | Task run 'valider-28a' - Finished in state Completed()
+21:08:42.489 | INFO    | Task run 'expliquer-9f3' - Finished in state Completed()
+21:08:42.514 | INFO    | Task run 'controler-22d' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+21:08:42.518 | INFO    | Task run 'controler-22d' - explications plausibles : montant en tete (44%)
+21:08:42.524 | INFO    | Task run 'controler-22d' - Finished in state Completed()
+21:08:42.535 | INFO    | Task run 'notifier-73a' - NOTIFICATION equipe : nouveau modele F1=0.8636
+21:08:42.539 | INFO    | Task run 'notifier-73a' - Finished in state Completed()
+21:08:43.057 | INFO    | Flow run 'versatile-phoenix' - Finished in state Completed()
+21:08:53.929 | INFO    | Flow run 'dashing-swallow' - Beginning flow run 'dashing-swallow' for flow 'reentrainement-fraude'
+21:08:53.959 | INFO    | Flow run 'dashing-swallow' - View at http://127.0.0.1:4200/runs/flow-run/d4993d58-e971-4d75-9eb4-1c3e3c541c06
+21:09:34.420 | INFO    | Task run 'rejouer_pipeline-b46' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.2013, 'precision': 1.0, 'recall': 0.1119}
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+        git add dvc.lock
+
+To enable auto staging, run:
+
+        dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+21:09:34.435 | INFO    | Task run 'rejouer_pipeline-b46' - Finished in state Completed()
+21:09:34.462 | INFO    | Task run 'lire_metriques-2a4' - Finished in state Completed()
+21:09:34.482 | ERROR   | Task run 'valider-bad' - Task run failed with exception: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\douaa\.codex\visualizations\2026\12\19\01a28edb-8fc3-73e3-a84e-3a1f9ad3f229\tp04-validation-clone\flow_mlops.py", line 21, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+21:09:34.567 | ERROR   | Task run 'valider-bad' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+21:09:34.999 | ERROR   | Flow run 'dashing-swallow' - Encountered exception during execution: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\douaa\.codex\visualizations\2026\12\19\01a28edb-8fc3-73e3-a84e-3a1f9ad3f229\tp04-validation-clone\flow_mlops.py", line 33, in reentrainement
+    valider(mets)
+    ~~~~~~~^^^^^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\douaa\.codex\visualizations\2026\12\19\01a28edb-8fc3-73e3-a84e-3a1f9ad3f229\tp04-validation-clone\flow_mlops.py", line 21, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+21:09:35.237 | INFO    | Flow run 'dashing-swallow' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\douaa\.codex\visualizations\2026\12\19\01a28edb-8fc3-73e3-a84e-3a1f9ad3f229\tp04-validation-clone\flow_mlops.py", line 38, in <module>
+    reentrainement()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flows.py", line 1887, in __call__
+    return run_flow(
+        flow=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2268, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2113, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 788, in result
+    raise self._raised
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\douaa\.codex\visualizations\2026\12\19\01a28edb-8fc3-73e3-a84e-3a1f9ad3f229\tp04-validation-clone\flow_mlops.py", line 33, in reentrainement
+    valider(mets)
+    ~~~~~~~^^^^^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "C:\Users\douaa\tp-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "C:\Users\douaa\.codex\visualizations\2026\12\19\01a28edb-8fc3-73e3-a84e-3a1f9ad3f229\tp04-validation-clone\flow_mlops.py", line 21, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+REFUS_EXIT=1

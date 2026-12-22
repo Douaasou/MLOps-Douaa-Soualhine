@@ -1,0 +1,26 @@
+[
+  {
+    "etape": "État initial",
+    "version": "1",
+    "predictions": [
+      1,
+      0
+    ]
+  },
+  {
+    "etape": "Promotion",
+    "version": "2",
+    "predictions": [
+      1,
+      0
+    ]
+  },
+  {
+    "etape": "Retour arrière",
+    "version": "1",
+    "predictions": [
+      1,
+      0
+    ]
+  }
+]

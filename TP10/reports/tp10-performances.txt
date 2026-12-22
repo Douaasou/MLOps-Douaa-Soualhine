@@ -1,0 +1,4 @@
+api.main (1 worker(s)) : 200 requetes, 1 clients : 23 req/s, mediane 42.8 ms, p95 64.4 ms
+api.main (1 worker(s)) : 400 requetes, 20 clients : 29 req/s, mediane 661.8 ms, p95 999.0 ms
+api.main_lent (1 worker(s)) : 200 requetes, 1 clients : 9 req/s, mediane 103.8 ms, p95 137.9 ms
+api.main (2 worker(s)) : 400 requetes, 20 clients : 50 req/s, mediane 373.5 ms, p95 732.0 ms

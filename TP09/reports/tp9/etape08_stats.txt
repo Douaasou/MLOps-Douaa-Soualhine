@@ -1,0 +1,2 @@
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O     PIDS
+624172e702f3   fraude    0.49%     141.4MiB / 7.571GiB   1.82%     3.38kB / 3.17kB   8.31MB / 0B   40
