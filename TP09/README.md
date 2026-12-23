@@ -18,4 +18,4 @@ Les trois images s’utilisent avec les commandes kind et kubectl du sujet. L’
 
 ## Validations Docker et Kubernetes du 23 décembre
 
-Dans un conteneur temporaire, le code API du TP et le modèle de référence monté en lecture seule ont renvoyé fraude vraie et 0,8899 pour Mme Benali. Dans un cluster kind temporaire, l
+Dans un conteneur temporaire, le code API du TP et le modèle de référence monté en lecture seule ont renvoyé fraude vraie et 0,8899 pour Mme Benali. Dans un cluster kind temporaire, l’image existante fraude-api:1.0 a été chargée et les manifestes appliqués. Le déploiement a atteint 2 réplicas prêts sur 2 et le Service publiait les deux points de terminaison. La montée en charge, l’auto-réparation, la mise à jour et le retour arrière restent à vérifier.

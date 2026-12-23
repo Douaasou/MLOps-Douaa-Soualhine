@@ -154,3 +154,7 @@ Sur une copie temporaire configurée sur des ports isolés, le même dossier aff
 [Flask v1, Benali](tp11-flask-v1-benali.jpg) · [Flask v1, montant négatif](tp11-flask-v1-negatif.jpg) · [Administration Django](tp11-django-admin.jpg)
 
 ![Flutter et console Chrome lors du refus CORS](tp11-console-cors.png)
+
+## Confirmation Docker avec le modèle de référence
+
+Le 23 décembre, l’image Docker existante a exécuté le code API du TP et chargé le modèle de référence en lecture seule. Pour Mme Benali, POST /v1/predict a renvoyé HTTP 200, fraude vraie, probabilité 0,8899 et version 1.0.0. Référence de requête : 551cceca.

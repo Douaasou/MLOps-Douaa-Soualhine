@@ -25,4 +25,4 @@ Un test local a envoyé un montant non numérique aux deux prototypes. Flask a r
 
 ## Validation du journal en conteneur
 
-Le 23 décembre, une prédiction authentifiée sur l
+Le 23 décembre, une prédiction authentifiée sur l’image sécurisée existante a répondu HTTP 200. La clé de test éphémère était absente des journaux du conteneur. Ce contrôle couvre la journalisation de cette requête réussie.
