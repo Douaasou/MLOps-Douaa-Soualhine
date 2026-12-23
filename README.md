@@ -5,21 +5,21 @@ Date limite de remise : 23 décembre 2026 avant 14 h (heure de Casablanca).
 
 Ce module couvre l’expérimentation, le versionnement des données, l’orchestration, l’explicabilité et le déploiement de modèles. Chaque dossier rassemble les travaux réalisés et les preuves disponibles.
 
-| Travail | Objectif |
-|---|---|
-| [TP01](./TP01/) | Découverte de MLflow et du registre |
-| [TP02](./TP02/) | Pipeline et règle de validation |
-| [TP03](./TP03/) | Artefacts, signature et registre MLflow |
-| [TP04](./TP04/) | Versionnement des données et reproduction DVC |
-| [TP05](./TP05/) | AutoML, Orange et KNIME |
-| [TP06](./TP06/) | AutoML H2O et FLAML, mise en service |
-| [TP07](./TP07/) | Orchestration Prefect et supervision Node-RED |
-| [TP08](./TP08/) | Explicabilité et contrôles du modèle |
-| [TP09](./TP09/) | Conteneurisation Docker et Kubernetes |
-| [TP10](./TP10/) | Construction et sécurisation d’une API REST |
-| [TP11](./TP11/) | API et interfaces Flask, Django et Flutter |
+| TP | Intitulé | Code source | Validation | Résultats | Compte rendu |
+|---|---|---|---|---|---|
+| TP01 | Découverte de MLflow | [Entraînement](TP01/src/train.py) | Validé | [Comparaison des runs](TP01/reports/tp01-comparaison-mlflow.png), [registre](TP01/reports/tp01-registre-mlflow.png) | [Compte rendu](TP01/reports/tp01-compte-rendu.md) |
+| TP02 | Pipeline et seuil de validation | [Pipeline](TP02/pipeline.py), [MLproject](TP02/MLproject) | Validé | [Run parent](TP02/reports/tp02-parent-mlflow.jpg), [refus](TP02/reports/tp02-refus-mlflow.jpg) | [Compte rendu](TP02/reports/tp02-compte-rendu.md) |
+| TP03 | Artefacts, signature et registre MLflow | [Entraînement](TP03/src/train_complet.py) | Validé | [Modèle](TP03/reports/tp03-modele-mlflow.jpg), [registre](TP03/reports/tp03-registre-mlflow.jpg) | [Compte rendu](TP03/reports/tp03-compte-rendu.md) |
+| TP04 | Versionnement des données avec DVC | [Pipeline DVC](TP04/dvc.yaml), [préparation](TP04/src/preparer.py) | Validé | [Reproduction](TP04/reports/tp04-repro-dvc.txt), [expériences](TP04/reports/tp04-experiences-dvc.txt) | [Compte rendu](TP04/reports/tp04-compte-rendu.md) |
+| TP05 | AutoML, Orange et KNIME | [Orange](TP05/workflows/fraude-tp5.ows), [KNIME](TP05/workflows/tp5-fraude.knwf), [AutoML](TP05/src/automl.py) | Partiel. Orange vérifié. Export KNIME en attente. | [Orange](TP05/reports/tp05-orange-apres.png), [matrice de confusion](TP05/reports/tp05-orange-confusion.jpg) | [Comparatif](TP05/reports/comparatif.md) |
+| TP06 | AutoML H2O et FLAML | [H2O](TP06/src/h2o_automl.py), [FLAML](TP06/src/flaml_automl.py) | Partiel. Modèles H2O retrouvés. Classement AutoML d’origine indisponible. | [Comparaison](TP06/reports/tp6_comparaison.md), [importances H2O](TP06/reports/tp06-h2o-flow-importances.jpg), [registre](TP06/reports/tp06-registre-mlflow.jpg) | [Compte rendu](TP06/reports/compte-rendu.md) |
+| TP07 | Orchestration Prefect et Node-RED | [Flux Prefect](TP07/flow_mlops.py), [flux Node-RED](TP07/nodered/flows.json) | Validé | [Planification Prefect](TP07/reports/tp07-prefect-planification.jpg), [service Node-RED](TP07/reports/tp07-nodered-service.jpg) | [Synthèse](TP07/reports/tp7_synthese.md) |
+| TP08 | Explicabilité du modèle | [H2O](TP08/src/h2o_xai.py), [Orange](TP08/workflows/explication-tp8.ows) | Partiel. Orange documenté. H2O/XGBoost en attente. | [Canevas Orange](TP08/reports/tp08-orange-canevas.jpg), [SHAP](TP08/reports/shap_benali.png) | [Compte rendu](TP08/reports/TP8_Compte_rendu_Douaa_Soualhine.md) |
+| TP09 | Docker et Kubernetes | [API](TP09/api/main.py), [Dockerfile](TP09/Dockerfile), [Kubernetes](TP09/k8s/deployment.yaml) | Partiel. API de référence vérifiée localement. Docker avec le modèle de référence et Kubernetes en attente. | [Essais Docker antérieurs](TP09/reports/tp9/etape07_tests_docker.txt) | [Compte rendu](TP09/TP9_Douaa_Soualhine_Compte_rendu.docx), [questions-réponses](TP09/Questions-Reponses.pdf) |
+| TP10 | Sécurisation d’une API REST | [API sécurisée](TP10/api/main_securisee.py), [Dockerfile](TP10/Dockerfile), [test comparatif](TP10/tests/comparer_validation.py) | Partiel. Validation des entrées comparée en local. HTTPS, authentification et limite de requêtes vérifiés localement. Comparaisons en conteneur en attente. | [Contrôles HTTP](TP10/reports/tp10-controles-http.txt), [mesures](TP10/reports/tp10-performances.txt) | [Bilan](TP10/bilan-tp10.md) |
+| TP11 | API et interfaces Flask, Django et Flutter | [API](TP11/api/api/main.py), [Flask](TP11/web_flask/app.py), [Django](TP11/web_django/), [Flutter](TP11/app_fraude/lib/main.dart) | Partiel. Interfaces et CORS vérifiés. Docker avec le modèle de référence en attente. | [Flutter et modèle de référence](TP11/tp11-flutter-benali-reference.jpg), [console CORS](TP11/tp11-console-cors.png) | [Bilan](TP11/bilan-tp11.md) |
 
-- [TP de synthèse Médicaments](./TP-Synthese-Medicaments/) — comparaison d’algorithmes sur le référentiel CNOPS, pipeline MLflow, validation, registre et service d’inférence.
+- [TP de synthèse Médicaments](./TP-Synthese-Medicaments/) ([compte rendu](./TP-Synthese-Medicaments/Compte-rendu.pdf)) — comparaison d’algorithmes sur le référentiel CNOPS, pipeline MLflow, validation, registre et service d’inférence.
 - [Présentation Sandouk](./Presentation-Sandouk.pptx) — support de soutenance.
 
 ## Exécution locale

@@ -18,3 +18,7 @@ Les contrôles Docker historiques attestent l’absence de .env et de brouillon.
 ### Validation HTTPS locale
 
 Le 22 décembre, un client a appelé POST /v1/predict sur l’API sécurisée avec le certificat de confiance local et la vérification TLS et du nom d’hôte activées. La requête authentifiée a renvoyé HTTP 200. Le modèle livré (version 1.0.0) a renvoyé fraude vraie, probabilité 0,6738 et référence d9365cdd. Le serveur de test a ensuite été arrêté. Cet essai valide le transport HTTPS local. Les preuves comparatives de déploiement en conteneur restent à produire.
+
+## Comparaison Flask et FastAPI (étape 2)
+
+Un test local a envoyé un montant non numérique aux deux prototypes. Flask a renvoyé HTTP 500 et a journalisé l’erreur. FastAPI a renvoyé HTTP 422 et a identifié le champ montant. Le test comparatif est passé.
