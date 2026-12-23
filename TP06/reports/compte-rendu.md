@@ -22,3 +22,9 @@ Avant la panne, les deux services ont répondu HTTP 200. Après l’arrêt du Ja
 L’artefact existant a restauré ses modèles de base. Dans H2O Flow, le GBM GBM_1_AutoML_2_20261026_153717 affiche les importances dans cet ordre : montant, freq_24h, anciennete, nuit. Le classement d’origine et le journal AutoML ne font pas partie des éléments restaurés. 
 
 ![Importances du GBM existant dans H2O Flow](tp06-h2o-flow-importances.jpg)
+
+## Reproduction du classement AutoML le 23 décembre 2026
+
+H2O 3.46.0.12 sous Windows a classé 12 modèles par AUC, dont 10 modèles de base et 2 ensembles. Projet `AutoML_1_20261223_123907`. La validation croisée à cinq plis et la graine 42 sont confirmées par le journal AutoML. Le premier ensemble obtient une AUC de 0,987008, une log-loss de 0,092551 et un F1 de 0,8623 sur le jeu de test.
+
+[Classement complet exporté depuis l’API H2O](tp06-classement-h2o-reproduction.csv). H2O a signalé XGBoost indisponible et l’a écarté. Cette reproduction est distincte du classement d’origine. La capture du classement dans H2O Flow et la lecture de la fiche XGBoost restent à produire. Le registre MLflow et les modèles existants ont été préservés.
