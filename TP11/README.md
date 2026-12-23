@@ -90,3 +90,21 @@ Le dossier de Mme Benali doit donner une probabilite de `0.8899`.
 | Flutter web | 8082 |
 | Serveur muet de test | 8998 |
 
+## Modèle de référence et variantes Flask
+
+Le modèle local déjà livré reste au chemin par défaut. Pour retrouver le point de contrôle Benali à 0,8899 sans écraser ce fichier, utiliser la copie nommée ci-dessous. Le modèle n’est pas dans le dépôt public.
+
+Depuis ce dossier :
+
+```powershell
+$reference = Join-Path $env:USERPROFILE 'tp-mlops/mlartifacts/2/models/m-5bfe529f3004458c8574451eadeaa4e2/artifacts/model.pkl
+New-Item -ItemType Directory -Path api/models -Force | Out-Null
+if (!(Test-Path api/models/model-reference.pkl)) {
+    Copy-Item -LiteralPath $reference -Destination api/models/model-reference.pkl
+}
+# Dans le conteneur, WORKDIR vaut /app et le contenu de api/models se trouve dans models.
+docker build -t fraude-api:tp11 api
+docker run -d --name fraude-tp11 -p 8000:8000 --env-file api/.env -e MODEL_PATH=models/model-reference.pkl fraude-api:tp11
+```
+
+Pour le parcours Flask depuis la racine du TP, définir MODEL_PATH à api/models/model-reference.pkl. La commande de l’étape 4 est flask --app web_flask/app_v1 run --port 5000. Arrêter ce serveur avant de lancer la version avec les bornes, flask --app web_flask/app run --port 5000. Le fichier requirements.txt à la racine inclut les dépendances Flask et Django.

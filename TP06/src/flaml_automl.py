@@ -1,4 +1,5 @@
 import pandas as pd, joblib, mlflow, mlflow.sklearn
+from pathlib import Path
 from flaml import AutoML
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import f1_score
@@ -24,7 +25,9 @@ f1 = f1_score(yte, a.predict(Xte))
 print("modele retenu :", a.best_estimator, "| F1 test =", round(f1, 4))
 
 modele = a.model.estimator
-joblib.dump(modele, "models/model_flaml.pkl")
+sortie = Path("models/model_flaml.pkl")
+sortie.parent.mkdir(parents=True, exist_ok=True)
+joblib.dump(modele, sortie)
 
 mlflow.set_tracking_uri("http://127.0.0.1:5000")
 mlflow.set_experiment("tp6-automl-deploiement")

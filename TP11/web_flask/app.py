@@ -1,9 +1,11 @@
+import os
+
 import joblib
 import pandas as pd
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
-modele = joblib.load("api/models/model.pkl")           # le modele vit DANS l'application web
+modele = joblib.load(os.getenv("MODEL_PATH", "api/models/model.pkl"))           # le modele vit DANS l'application web
 CHAMPS = ["montant", "anciennete", "freq_24h", "nuit"]
 BORNES = {"montant": (0.01, 1_000_000), "anciennete": (0, 600),     # memes bornes que l'API
           "freq_24h": (0, 500), "nuit": (0, 1)}
@@ -15,7 +17,7 @@ def verifier():
     if request.method == "POST":                       # le formulaire vient d'etre envoye
         try:
             donnees = {c: float(request.form[c]) for c in CHAMPS}
-        except ValueError:                            # est-ce un nombre ?
+        except (KeyError, ValueError):                            # est-ce un nombre ?
             erreur = "Tous les champs doivent etre des nombres."
         else:
             hors = [c for c, (mini, maxi) in BORNES.items() if not mini <= donnees[c] <= maxi]

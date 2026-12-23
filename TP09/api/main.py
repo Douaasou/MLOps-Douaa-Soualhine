@@ -1,12 +1,13 @@
+import os
 import socket
 import joblib
 import pandas as pd
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-VERSION = "1.0"
+VERSION = os.getenv("API_VERSION", "1.0")
 HOTE = socket.gethostname()
-modele = joblib.load("models/model.pkl")
+modele = joblib.load(os.getenv("MODEL_PATH", "models/model.pkl"))
 
 app = FastAPI(title="API de detection de fraude")
 

@@ -158,3 +158,4 @@ interpret==0.7.8
 fairlearn==0.15.0
 h2o==3.46.0.12
 python-docx==1.2.0
+prefect==3.9.0

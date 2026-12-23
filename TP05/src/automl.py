@@ -1,5 +1,6 @@
 import sys
 import time
+from pathlib import Path
 import pandas as pd
 import mlflow
 from flaml import AutoML
@@ -15,12 +16,17 @@ Xtr, Xte, ytr, yte = train_test_split(
 )
 
 t0 = time.time()
+log = Path("reports/flaml.log")
+log.parent.mkdir(parents=True, exist_ok=True)
 a = AutoML()
 a.fit(
     Xtr, ytr,
     task="classification",
     metric="f1",
     time_budget=budget,
+    log_file_name=str(log),
+    log_type="all",
+    append_log=True,
     verbose=0
 )
 

@@ -9,12 +9,13 @@ CORPS = {
 }
 
 r = requests.post(URL, json=CORPS, timeout=10)
-print("reponse :", r.status_code, r.json())
+print("reponse :", r.status_code, r.text)
+r.raise_for_status()
 
 lat = []
 for _ in range(50):
     t = time.perf_counter()
-    requests.post(URL, json=CORPS, timeout=10)
+    requests.post(URL, json=CORPS, timeout=10).raise_for_status()
     lat.append((time.perf_counter() - t) * 1000)
 
 lat.sort()

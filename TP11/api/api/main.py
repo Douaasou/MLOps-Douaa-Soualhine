@@ -3,7 +3,8 @@ import os
 import secrets
 import time
 import uuid
-from collections import defaultdict, deque
+from collections import deque
+from threading import Lock
 
 import joblib
 import pandas as pd
@@ -13,11 +14,11 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, ConfigDict, Field
 
 VERSION_MODELE = "1.0.0"
-CLE_API = os.environ["API_KEY"]                       # secret lu dans l'environnement
+CLE_API = os.environ["API_KEY"].encode("utf-8")                       # secret lu dans l'environnement
 LIMITE = int(os.getenv("LIMITE_PAR_MINUTE", "60"))    # requetes par minute et par cle
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 journal = logging.getLogger("fraude-api")
-modele = joblib.load("models/model.pkl")              # charge une seule fois, au demarrage
+modele = joblib.load(os.getenv("MODEL_PATH", "models/model.pkl"))              # charge une seule fois, au demarrage
 app = FastAPI(title="API de detection de fraude", version=VERSION_MODELE)
 # CORS : les pages web (Expo 8081, Flutter web 8082) n'ont le droit d'appeler l'API
 # que si leur adresse figure dans ORIGINES_WEB (fichier .env), separees par des virgules.
@@ -46,23 +47,26 @@ schema_cle = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 
 def verifier_cle(cle: str | None = Security(schema_cle)):
-    if not cle or not secrets.compare_digest(cle, CLE_API):
+    if not cle or not secrets.compare_digest(cle.encode("utf-8"), CLE_API):
         raise HTTPException(status_code=401, detail="cle d'API absente ou invalide")
     return cle
 
 
-appels = defaultdict(deque)
+appels = deque()
+verrou_debit = Lock()
 
 
-def limiter_debit(cle: str = Depends(verifier_cle)):
-    maintenant = time.time()
-    fenetre = appels[cle]
-    while fenetre and maintenant - fenetre[0] > 60:
-        fenetre.popleft()
-    if len(fenetre) >= LIMITE:
-        raise HTTPException(status_code=429,
-                            detail="trop de requetes, reessayez dans une minute")
-    fenetre.append(maintenant)
+def limiter_debit(_cle: str = Depends(verifier_cle)):
+    # Une seule clé autorisée. Les threads partagent ce compteur par processus.
+    with verrou_debit:
+        maintenant = time.monotonic()
+        while appels and maintenant - appels[0] >= 60:
+            appels.popleft()
+        if len(appels) >= LIMITE:
+            raise HTTPException(
+                status_code=429, detail="trop de requetes, reessayez dans une minute"
+            )
+        appels.append(maintenant)
 
 
 @app.get("/health")

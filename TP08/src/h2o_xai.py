@@ -1,10 +1,16 @@
+from pathlib import Path
+
 import h2o, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from h2o.automl import H2OAutoML
+from h2o.estimators.xgboost import H2OXGBoostEstimator
 from sklearn.model_selection import train_test_split
 
 h2o.init(url="http://127.0.0.1:54321")
+if not H2OXGBoostEstimator.available():
+    raise RuntimeError("XGBoost indisponible sur le serveur H2O")
+
 df = pd.read_csv("data/transactions.csv")
 tr, te = train_test_split(df, test_size=0.25, random_state=42)
 htr, hte = h2o.H2OFrame(tr), h2o.H2OFrame(te)
@@ -25,5 +31,8 @@ c = xgb.predict_contributions(hte.drop("fraude")).as_data_frame()
 X = te.drop(columns="fraude")
 e = shap.Explanation(values=c[X.columns].values, base_values=c["BiasTerm"].values, data=X.values,
                      feature_names=list(X.columns))
-shap.plots.beeswarm(e, show=False); plt.savefig("reports/h2o_shap.png", dpi=110, bbox_inches="tight")
+sortie = Path("reports/h2o_shap.png")
+sortie.parent.mkdir(parents=True, exist_ok=True)
+shap.plots.beeswarm(e, show=False)
+plt.savefig(sortie, dpi=110, bbox_inches="tight")
 print("graphique ecrit")
