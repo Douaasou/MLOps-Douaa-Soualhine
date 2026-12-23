@@ -26,3 +26,7 @@ Un test local a envoyé un montant non numérique aux deux prototypes. Flask a r
 ## Validation du journal en conteneur
 
 Le 23 décembre, une prédiction authentifiée sur l’image sécurisée existante a répondu HTTP 200. La clé de test éphémère était absente des journaux du conteneur. Ce contrôle couvre la journalisation de cette requête réussie.
+
+## Confidentialité des erreurs internes (étape 14)
+
+Le [test défensif](tests/verifier_erreur_interne.py) simule une exception du modèle sur une transaction valide et authentifiée. Le client reçoit HTTP 500 et le corps générique Internal Server Error. Le test local est passé. Les démonstrations comparatives de sécurité restent distinctes de ce contrôle.
