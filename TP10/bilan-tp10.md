@@ -22,3 +22,7 @@ Le 22 décembre, un client a appelé POST /v1/predict sur l’API sécurisée av
 ## Comparaison Flask et FastAPI (étape 2)
 
 Un test local a envoyé un montant non numérique aux deux prototypes. Flask a renvoyé HTTP 500 et a journalisé l’erreur. FastAPI a renvoyé HTTP 422 et a identifié le champ montant. Le test comparatif est passé.
+
+## Validation du journal en conteneur
+
+Le 23 décembre, une prédiction authentifiée sur l

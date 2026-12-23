@@ -15,3 +15,7 @@ docker build --build-arg API_VERSION=2.1 --build-arg MODEL_PATH=models/modele.pk
 ```
 
 Les trois images s’utilisent avec les commandes kind et kubectl du sujet. L’image 2.1 utilise volontairement un chemin absent pour l’étape sur la disponibilité et le retour arrière. En dehors de Docker, API_VERSION et MODEL_PATH peuvent aussi être définies dans l’environnement avant le lancement.
+
+## Validations Docker et Kubernetes du 23 décembre
+
+Dans un conteneur temporaire, le code API du TP et le modèle de référence monté en lecture seule ont renvoyé fraude vraie et 0,8899 pour Mme Benali. Dans un cluster kind temporaire, l
